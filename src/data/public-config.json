@@ -1,0 +1,6 @@
+{
+  "contactEmail": "starbityworks@gmail.com",
+  "hostingProvider": "Cloudflare Workers Static Assets",
+  "hostingPrivacyUrl": "https://www.cloudflare.com/privacypolicy/",
+  "hostingRetention": "This website does not maintain a separate visitor-log database. Cloudflare handles request and security data under its applicable service settings, terms and privacy policy; retention varies by data type and purpose."
+}

@@ -2,6 +2,26 @@
 
 The website supports ordinary static hosting. Buying a domain and hosting the website are separate steps. No domain has been purchased or connected by this project.
 
+The existing Cloudflare project is `starbity`. It can serve this site's static export through Workers Static Assets using the checked-in `wrangler.jsonc`. A purchased domain is optional. The approved public inbox is `starbityworks@gmail.com` for contact, support and privacy. Public contact and hosting disclosure defaults are stored in `src/data/public-config.json`, with optional environment overrides. For a public launch, supply the actual assigned `SITE_URL` and set `SITE_PUBLIC=true` only after that address and the policy pages have been checked. Do not use a guessed project address.
+
+## Existing Workers project: corrected static deployment
+
+In **Workers & Pages → starbity → Settings → Build**, use:
+
+| Setting | Value |
+|---|---|
+| Repository | `AljasMuthukadan/starbitY` |
+| Production branch | `main` |
+| Root | Repository root (blank or `/` in the dashboard) |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
+The repository's `wrangler.jsonc` explicitly selects `out` as the static asset directory. It has no application `main` script and no OpenNext custom build command. The worker name matches the existing `starbity` project. Do not add `@opennextjs/cloudflare`, run `npx opennextjs-cloudflare build`, or change the Next.js `output: 'export'` setting for this static site.
+
+For a local authenticated deployment, `npm run deploy` builds before invoking Wrangler. `npm run deploy:check` builds and performs a dry-run package check without publishing. The dashboard's two commands above avoid building twice. Cloudflare account/Git authorization remains in Cloudflare, never in a committed `.env` file.
+
+Workers assigns a `workers.dev` address; Pages assigns a `pages.dev` address. Use the actual address returned by the selected project. The site and validation support either hostname. Once available, set that complete HTTPS address as the build variable `SITE_URL`, check the policy pages, then intentionally enable `SITE_PUBLIC=true` and rebuild. Ordinary static assets do not require a database or application server.
+
 ## Recommended launch order
 
 1. Choose the exact domain, purchase it through your chosen registrar, and retain control of its DNS.
@@ -65,6 +85,14 @@ Official references checked 2 December 2026: [Next.js static exports on Pages](h
 For a dedicated website repository, include only this `starbitY` project's source and approved website assets. Exclude `node_modules`, `.next`, local environment files, QA artifacts and the parent Rollo Racer project. Importing the parent game repository into a host would grant that provider access to more than the website, so use a website-only repository unless you intentionally choose a monorepo deployment.
 
 ## Before enabling public indexing
+
+### If Cloudflare runs OpenNext and the deployment fails
+
+An error mentioning `npx opennextjs-cloudflare build` means that deployment is using a Workers/OpenNext path. This repository is already a Next.js static export and does not need that adapter. The final failure line alone does not reveal the underlying OpenNext exception. Use the existing Workers project's corrected static deployment settings above; moving to Pages is optional.
+
+If you prefer Pages instead, go to **Workers & Pages → Create application → continue to Pages → Import an existing Git repository**, and select `AljasMuthukadan/starbitY`. Choose **Next.js (Static HTML Export)**, set the build command to **`npm run build`**, output to **`out`**, root to the repository root (blank), and production branch to **`main`**. Use a supported Node version satisfying the project's `>=22.12.0` requirement. Pages does not need a separate `wrangler deploy` or OpenNext deploy command for this export. Do not delete an existing project or change the framework just to retry the failed build.
+
+After the Pages deployment returns its actual HTTPS address, configure `SITE_URL` to that exact address. Contact and hosting defaults are already in the source; set `SITE_PUBLIC=true` only after checking the assigned address and public policy pages. A first deployment without those two variables intentionally remains a noindex preview.
 
 `npm run check:release -- --strict` checks required configuration. Public builds refuse missing domain/privacy contact. Also verify:
 

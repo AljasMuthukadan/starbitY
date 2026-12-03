@@ -4,6 +4,8 @@ out/
 dist/
 artifacts/
 .sites-runtime/
+.wrangler/
+.dev.vars*
 .openai/
 *.keystore
 *.jks

@@ -12,3 +12,9 @@ test('a domain and email alone cannot publish the unfinished privacy policy',()=
 test('placeholder, private preview and credential-bearing domains cannot pass',()=>{
  for(const SITE_URL of ['https://example.com','https://localhost','https://[::1]','https://192.168.1.2','https://preview.localhost','https://publisher.invalid','https://user:password@studio.org','https://studio.org/game/'])assert.equal(publicationChecks({...ready,SITE_URL})[0][1],false,SITE_URL);
 });
+
+test('approved public contact and host defaults work with an assigned Cloudflare address',()=>{
+ assert.equal(publicationChecks({SITE_URL:'https://starbity-release-check.pages.dev',SITE_PUBLIC:'true'}).filter(([,pass])=>!pass).length,0);
+ assert.equal(publicationChecks({}).filter(([,pass])=>!pass).length,2,'A missing website address or publication flag must still prevent public release');
+ assert.equal(publicationChecks({...ready,CONTACT_EMAIL:'invalid'}).find(([label])=>label==='General contact email')[1],false,'An explicitly invalid contact must not be hidden by the public defaults');
+});

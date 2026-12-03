@@ -9,5 +9,5 @@ if(process.env.SITE_PUBLIC==='true'){
   if(missing.length)throw Error('Public export refused. Complete: '+missing.join(', ')+'. Preview builds stay noindex.');
 }
 const pkg=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
-await writeFile(resolve(root,'public/version.json'),JSON.stringify({name:'Starbit Y website',version:pkg.version,released:'2026-12-02'},null,2)+'\n');
+await writeFile(resolve(root,'public/version.json'),JSON.stringify({name:'Starbit Y website',version:pkg.version,released:'2026-12-03'},null,2)+'\n');
 console.log('Preparing Starbit Y '+pkg.version+(process.env.SITE_PUBLIC==='true'?' public export':' private/noindex preview'));
