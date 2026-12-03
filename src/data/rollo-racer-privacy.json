@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Play offline; connect for ads",
+    "paragraphs": [
+      "Normal racing, your garage, local driver profiles and earned progress work without an internet connection. Graphics and game audio are bundled with the game. There is no cloud sign-in, multiplayer service or server-side copy of your progress in this release.",
+      "Advertising and online privacy services require a connection. If an ad cannot load, normal racing remains available and coins already earned from a race are kept. Optional video bonuses are awarded only when the advertising SDK confirms the reward. Real-money purchases are not enabled in this release."
+    ]
+  },
+  {
+    "title": "Information stored on your device",
+    "paragraphs": [
+      "The game stores local driver slots, scores, distances, coins, rally crystals, unlocked cars and routes, equipped paint, skins, wheels and boost kits, settings, daily reward counters and reward-claim records. A local recovery copy helps protect progress if a save is interrupted.",
+      "A broad age range, or a choice not to provide it, is stored on this device for the mixed-age advertising setup. We do not request your name, exact date of birth, email address or an online game account to play. The age selection is not sent to a publisher server."
+    ]
+  },
+  {
+    "title": "Advertising and Google services",
+    "paragraphs": [
+      "The Android game includes Google AdMob (Google Mobile Ads SDK) and Google's User Messaging Platform. It can show optional rewarded videos, interstitial ads between completed normal races and a single banner in eligible menu or results space. Ads are separate from the driving controls. Small layouts omit banners when sufficient safe space is unavailable.",
+      "Google may process IP addresses (which can indicate approximate location), ad and app interactions, diagnostic information, and device or app identifiers according to the SDK configuration and Google's policies, for advertising, measurement and fraud prevention. Local game saves are not uploaded by a publisher game server. The Android advertising-ID permission is removed from this game's manifest; that does not mean that advertising services process no data.",
+      "Google's advertising privacy information is available at https://policies.google.com/technologies/ads and its privacy policy at https://policies.google.com/privacy. Google's retention and deletion practices apply to data it handles."
+    ]
+  },
+  {
+    "title": "Children and older players",
+    "paragraphs": [
+      "Rollo Racer is intended for children and older players. A neutral age screen appears before advertising is enabled. You may continue without providing an age range. This release applies conservative child age treatment and general-audience ad content settings to all players, including adults and players of unknown age; it does not enable personalized adult advertising.",
+      "The game does not include chat, public profiles, account registration or requests for precise location, contacts, camera or microphone access. Age selection is not parental consent and is not proof of age."
+    ]
+  },
+  {
+    "title": "Privacy choices and permissions",
+    "paragraphs": [
+      "Where Google makes ad privacy options available, they can be opened from Settings, Help & privacy, Ad privacy choices. Advertising requests remain subject to the SDK's privacy eligibility checks. Choosing not to view an optional reward video does not prevent normal racing.",
+      "The Android game uses internet access for advertising and vibration for optional haptic feedback. Advertising dependencies can declare network-related permissions. It does not request sensitive runtime permissions for location, contacts, photos, camera or microphone."
+    ]
+  },
+  {
+    "title": "Retention, local reset and deletion",
+    "paragraphs": [
+      "Local progress stays on your device until it is reset or app storage is removed. Settings, Help & privacy, Reset this driver starts the active local driver again; other driver slots are separate. Clearing the Android app's storage or uninstalling removes all local game profiles and preferences, including the local age selection. Android cloud backup is disabled for this release. There is no publisher cloud save to restore after uninstalling.",
+      "A driver reset is not a request to delete information already processed by Google. Google's privacy controls and policies explain its data handling. If you contact the publisher by email, the email provider also processes your message; do not send children's personal information or sensitive information that is unnecessary for support."
+    ]
+  },
+  {
+    "title": "Security and changes",
+    "paragraphs": [
+      "Local game information is kept in the app's device storage. Android cleartext HTTP traffic is disabled. Local storage is not an online anti-cheat system, an encrypted cloud backup or a guarantee against data loss. No payment details are requested by the game.",
+      "This policy must be updated before introducing material changes such as cloud accounts, analytics services or real-money checkout. The published policy identifies the publisher, privacy contact and date of the latest update."
+    ]
+  }
+]

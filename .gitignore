@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+dist/
+artifacts/
+.sites-runtime/
+.openai/
+*.keystore
+*.jks
+*.p12
+*.pem
+service-account*.json
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

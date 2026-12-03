@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound(){return <section className="section-wrap not-found"><p className="eyebrow">OFF THE MAP</p><h1>This road<br/><em>isn’t here.</em></h1><p>The page may have moved. Head back to the studio or explore our games.</p><div className="hero-actions"><Link href="/" className="button button-cream">Studio home</Link><Link href="/games/" className="quiet-link">Explore games</Link></div></section>;}
