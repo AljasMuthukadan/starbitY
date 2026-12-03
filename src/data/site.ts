@@ -7,9 +7,9 @@ function publicUrl(value?: string) {
 export const site = {
   name: 'Starbit Y',
   description: 'Starbit Y is an independent game studio. Discover Rollo Racer, explore our games and find player support.',
-  url: publicUrl(process.env.SITE_URL) || 'https://starbit-y-studio.youngaspen4096.chatgpt.site/',
-  domainConfigured: !!publicUrl(process.env.SITE_URL),
-  public: process.env.SITE_PUBLIC === 'true',
+  url: publicUrl(process.env.SITE_URL) || publicConfig.siteUrl,
+  domainConfigured: !!(publicUrl(process.env.SITE_URL) || publicUrl(publicConfig.siteUrl)),
+  public: process.env.SITE_PUBLIC === undefined ? publicConfig.isPublic : process.env.SITE_PUBLIC === 'true',
   contactEmail,
   supportEmail: email(process.env.SUPPORT_EMAIL) || contactEmail,
   privacyEmail: email(process.env.PRIVACY_EMAIL) || email(process.env.SUPPORT_EMAIL) || contactEmail,

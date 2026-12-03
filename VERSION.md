@@ -1,7 +1,11 @@
-# Starbit Y website — version 0.1.3
+# Starbit Y website — version 0.1.4
 
 Release date: **3 December 2026**
-Status: **Local/private preview preparation; no public launch**
+Status: **Public release configured for the supplied Cloudflare address**
+
+## 0.1.4 — 3 December 2026
+
+Configured the owner's deployed address, `https://starbity.aljasmuthukadan.workers.dev/`, as the production URL and enabled public indexing by default. Removed the obsolete private preview origin from website metadata. The public build removes draft labels and generates a sitemap using the real host. Explicit `SITE_PUBLIC=false` still allows noindex previews. Build metadata records the URL and publication mode, and the website checker now validates public or preview exports and an actual HTTPS deployment. The support inbox remains `starbityworks@gmail.com`. A post-export compatibility step also supplies the flat segment-prefetch filenames affected by Next.js’s Windows export issue; it is a no-op on correctly generated exports. The checked export has no failed prefetch requests.
 
 ## 0.1.3 — 3 December 2026
 
@@ -29,7 +33,7 @@ Added the approved `starbityworks@gmail.com` inbox for contact, support and priv
 
 ## Pending owner details
 
-Actual assigned Cloudflare website address (or an owned custom domain), intentional public release and optional social channel URLs. Contact and the selected Cloudflare Pages/Gmail services are now configured. Rollo Racer has no public Google Play listing configured, so the website does not invent a download link or rating.
+Optional social channel URLs and the actual Google Play listing when available. The supplied Cloudflare address, public release, contact and selected Cloudflare/Gmail services are now configured. The website does not invent a download link or rating.
 
 ## Updating the version
 

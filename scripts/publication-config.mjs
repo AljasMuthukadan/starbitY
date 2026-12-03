@@ -8,13 +8,13 @@ const reviewedText=value=>typeof value==='string'&&value.trim().length>=12&&!/\b
 export function publicationChecks(env){
  const contact=env.CONTACT_EMAIL||publicConfig.contactEmail;
  return [
-  ['HTTPS website address (assigned host address or custom domain)',https(env.SITE_URL,true)],
+  ['HTTPS website address (assigned host address or custom domain)',https(env.SITE_URL||publicConfig.siteUrl,true)],
   ['General contact email',email(contact)],
   ['Support email',email(env.SUPPORT_EMAIL||contact)],
   ['Privacy email',email(env.PRIVACY_EMAIL||env.SUPPORT_EMAIL||contact)],
   ['Hosting provider',!!(env.HOSTING_PROVIDER?.trim()||publicConfig.hostingProvider)],
   ['Hosting privacy URL',https(env.HOSTING_PRIVACY_URL||publicConfig.hostingPrivacyUrl)],
   ['Reviewed hosting retention description',reviewedText(env.HOSTING_DATA_RETENTION||publicConfig.hostingRetention)],
-  ['Public indexing intentionally enabled',env.SITE_PUBLIC==='true'],
+  ['Public indexing intentionally enabled',env.SITE_PUBLIC===undefined?publicConfig.isPublic:env.SITE_PUBLIC==='true'],
  ];
 }

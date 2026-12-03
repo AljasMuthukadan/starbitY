@@ -15,6 +15,7 @@ test('placeholder, private preview and credential-bearing domains cannot pass',(
 
 test('approved public contact and host defaults work with an assigned Cloudflare address',()=>{
  assert.equal(publicationChecks({SITE_URL:'https://starbity-release-check.pages.dev',SITE_PUBLIC:'true'}).filter(([,pass])=>!pass).length,0);
- assert.equal(publicationChecks({}).filter(([,pass])=>!pass).length,2,'A missing website address or publication flag must still prevent public release');
+ assert.equal(publicationChecks({}).filter(([,pass])=>!pass).length,0,'The approved deployed URL and public release settings are stored in source');
+ assert.equal(publicationChecks({SITE_PUBLIC:'false'}).find(([label])=>label==='Public indexing intentionally enabled')[1],false,'An explicit preview override must prevent indexing');
  assert.equal(publicationChecks({...ready,CONTACT_EMAIL:'invalid'}).find(([label])=>label==='General contact email')[1],false,'An explicitly invalid contact must not be hidden by the public defaults');
 });

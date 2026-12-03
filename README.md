@@ -1,6 +1,6 @@
 # Starbit Y website
 
-Independent Next.js company website, version **0.1.3**. Rollo Racer is the first game. The company site is separate from the Android game and does not build an APK.
+Independent Next.js company website, version **0.1.4**. Rollo Racer is the first game. The company site is separate from the Android game and does not build an APK.
 
 ## Start
 
@@ -38,7 +38,7 @@ npm run preview
 
 ## Public details
 
-The approved contact inbox and Cloudflare static hosting information are stored in `src/data/public-config.json`; these are public configuration, not credentials. Environment settings can override them. Copy `.env.example` to `.env.local` only if needed for local builds, or enter build variables in the Cloudflare dashboard. Supply only real public details. Never put a Play Console password, payment login, Android signing key or signing password here.
+The approved production URL, public release mode, contact inbox and Cloudflare static hosting information are stored in `src/data/public-config.json`; these are public configuration, not credentials. Environment settings can override them. Copy `.env.example` to `.env.local` only if needed for local builds, or enter build variables in the Cloudflare dashboard. Supply only real public details. Never put a Play Console password, payment login, Android signing key or signing password here.
 
 - `SITE_URL`: the actual assigned HTTPS `pages.dev` address or a purchased custom domain, with no product path.
 - `CONTACT_EMAIL`: public general-enquiries inbox.
@@ -89,7 +89,7 @@ The check script expects a running preview and installed Chrome (`channel: chrom
 
 If the execution environment blocks browser loopback connections, `npm run test:site -- --files` validates the actual exported files by locally fulfilling browser requests. That mode verifies the export and interactions, not a live domain or hosting configuration.
 
-Pages are server-rendered at build time, have per-page descriptions/canonicals, Open Graph/Twitter images, semantic headings, a sitemap and Organization/WebSite/VideoGame/Breadcrumb structured data. Fonts are local. No search ranking or Google approval is promised. Public indexing stays disabled until the owner supplies real launch details.
+Pages are server-rendered at build time, have per-page descriptions/canonicals, Open Graph/Twitter images, semantic headings, a sitemap and Organization/WebSite/VideoGame/Breadcrumb structured data. Fonts are local. No search ranking or Google approval is promised. The approved production address is https://starbity.aljasmuthukadan.workers.dev/. Public builds allow indexing; use SITE_PUBLIC=false for intentional noindex previews.
 
 The artwork script exports web-sized images from the existing approved game art and traces the supplied geometric company symbol. The 2048px original is preserved in `branding/`. To rerun it from the Rollo Racer repository layout: `node scripts/prepare-artwork.mjs`.
 # starbitY

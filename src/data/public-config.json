@@ -1,4 +1,6 @@
 {
+  "siteUrl": "https://starbity.aljasmuthukadan.workers.dev/",
+  "isPublic": true,
   "contactEmail": "starbityworks@gmail.com",
   "hostingProvider": "Cloudflare Workers Static Assets",
   "hostingPrivacyUrl": "https://www.cloudflare.com/privacypolicy/",

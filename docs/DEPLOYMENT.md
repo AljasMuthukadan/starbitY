@@ -2,6 +2,8 @@
 
 The website supports ordinary static hosting. Buying a domain and hosting the website are separate steps. No domain has been purchased or connected by this project.
 
+The owner supplied the live address **`https://starbity.aljasmuthukadan.workers.dev/`** on 3 December 2026. It and the approved public release mode are now stored in `src/data/public-config.json`. Git-connected production builds work without adding a local `.env` file. If the Cloudflare build dashboard contains older `SITE_URL` or `SITE_PUBLIC` overrides, remove them or set them to the supplied address and `true`. Explicit `SITE_PUBLIC=false` is retained for intentional previews. Verify the resulting live `version.json`, policy pages, sitemap and robots after deployment. Custom-domain purchase is optional.
+
 The existing Cloudflare project is `starbity`. It can serve this site's static export through Workers Static Assets using the checked-in `wrangler.jsonc`. A purchased domain is optional. The approved public inbox is `starbityworks@gmail.com` for contact, support and privacy. Public contact and hosting disclosure defaults are stored in `src/data/public-config.json`, with optional environment overrides. For a public launch, supply the actual assigned `SITE_URL` and set `SITE_PUBLIC=true` only after that address and the policy pages have been checked. Do not use a guessed project address.
 
 ## Existing Workers project: corrected static deployment
